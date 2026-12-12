@@ -9805,6 +9805,7 @@ components:
             The number of the organization that owns this service. This value is assigned by Authlete.
         clientsPerDeveloper:
           type: integer
+          deprecated: true
           format: int32
           description: |
             The maximum number of client applications that a developer can have.
@@ -9889,6 +9890,7 @@ components:
             The time at which this service was last modified. The value is represented as milliseconds since the UNIX epoch (1970-01-01).
         authenticationCallbackEndpoint:
           type: string
+          deprecated: true
           nullable: true
           format: uri
           description: |
@@ -9899,6 +9901,7 @@ components:
             The user authentication at the authorization endpoint provided by Authlete is performed by making a `POST` request to this endpoint.
         authenticationCallbackApiKey:
           type: string
+          deprecated: true
           nullable: true
           description: |
             API key for basic authentication at the authentication callback endpoint.
@@ -9906,6 +9909,7 @@ components:
             If the value is not empty, Authlete generates Authorization header for Basic authentication when making a request to the authentication callback endpoint.
         authenticationCallbackApiSecret:
           type: string
+          deprecated: true
           nullable: true
           description: API secret for `basic` authentication at the authentication callback endpoint.
         supportedAcrs:
@@ -11057,6 +11061,39 @@ components:
 
               When this property is omitted from a `/service/create` request, the flag is `false`.
               </Accordion>
+        protectedResources:
+          type: array
+          nullable: true
+          items:
+            type: string
+          description: |
+            The resource identifiers of the protected resources that can be used with this authorization server. This property corresponds to the `protected_resources` server metadata defined in [RFC 9728 OAuth 2.0 Protected Resource Metadata, Section 4](https://www.rfc-editor.org/rfc/rfc9728.html#section-4).
+          x-mint:
+            metadata:
+              description: "The resource identifiers of the protected resources that can be used with this authorization server. This property corresponds to the `protected_resources` server metadata defined in [RFC 9728 OAuth 2.0 Protected Resource Metadata, Section 4](https://www.rfc-editor.org/rfc/rfc9728.html#section-4)."
+            content: |
+              <Accordion title="Full description" defaultOpen={false}>
+              Each value must be an `https` URL with no fragment component (`http` is allowed only for a loopback host), and values must not be duplicated. When this property is empty or unset, the `protected_resources` parameter is omitted from the published metadata. Clients typically use these identifiers as the value of the `resource` request parameter defined in RFC 8707.
+              </Accordion>
+        clientAssertionSignAlgOptional:
+          type: boolean
+          description: |
+            The flag indicating whether the signature algorithm of client assertions is optional, that is, whether a client may omit the `token_endpoint_auth_signing_alg` client metadata.
+          x-mint:
+            metadata:
+              description: "The flag indicating whether the signature algorithm of client assertions is optional, that is, whether a client may omit the `token_endpoint_auth_signing_alg` client metadata."
+            content: |
+              <Accordion title="Full description" defaultOpen={false}>
+              This flag is related to the JWT-based client authentication methods (`private_key_jwt`, `client_secret_jwt` and `spiffe_jwt`). It controls only the default value assigned in client registration.
+
+              When this flag is `false` (the default), a default value is assigned when the `token_endpoint_auth_signing_alg` client metadata is omitted. In dynamic client registration (RFC 7591), `RS256` is assigned when the client authentication method is `private_key_jwt` and `HS256` when it is `client_secret_jwt`. In client registration of OpenID Federation 1.0, `RS256` is assigned.
+
+              When this flag is `true`, no default value is assigned to the `token_endpoint_auth_signing_alg` client metadata when it is omitted.
+
+              Regardless of this flag, when a signature algorithm is registered for a client, the client assertion must be signed with that algorithm. When no signature algorithm is registered, the algorithm specified by the `alg` header parameter of the client assertion is used. The algorithm still has to be suitable for the client authentication method (asymmetric for `private_key_jwt` and `spiffe_jwt`, symmetric for `client_secret_jwt`).
+
+              This flag does not change the signature algorithm that has already been registered for existing clients.
+              </Accordion>
         supportedDocumentsCheckMethods:
           type: array
           nullable: true
@@ -11117,6 +11154,7 @@ components:
             The key ID of the key for signing introspection responses.
         userPinLength:
           type: integer
+          deprecated: true
           format: int32
           description: |
             The default length of user PINs.
